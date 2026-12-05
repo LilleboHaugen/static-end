@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "endstatic",
+	"version": "${version}",
+	"name": "End Static",
+	"description": "The tier after netherite. Static is found under the End's outer islands, and it only stays alive in the End.",
+	"authors": ["lillebohaugen"],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/endstatic/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.endstatic.EndStatic"],
+		"client": ["com.endstatic.client.EndStaticClient"]
+	},
+	"mixins": [
+		"endstatic.mixins.json",
+		{ "config": "endstatic.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

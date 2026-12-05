@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "endstatic:block/dead_static_block"
+  }
+}
