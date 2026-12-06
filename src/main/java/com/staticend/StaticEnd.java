@@ -25,6 +25,12 @@ public class StaticEnd implements ModInitializer {
 		ModWorldgen.init();
 		ModLoot.init();
 		Abilities.init();
+		if (Boolean.getBoolean("staticend.audit")) {
+			// Dev check (gradlew runAudit): apply every mixin now so a bad target fails loudly, then quit.
+			org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
+			LOGGER.info("Static End mixin audit passed");
+			System.exit(0);
+		}
 	}
 
 	public static Identifier id(String path) {

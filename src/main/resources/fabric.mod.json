@@ -3,9 +3,14 @@
 	"id": "staticend",
 	"version": "${version}",
 	"name": "Static End",
-	"description": "The tier after netherite. Static is found under the End's outer islands, and it only stays alive in the End.",
-	"authors": ["lillebohaugen"],
-	"license": "All-Rights-Reserved",
+	"description": "The tier after netherite, found under the End islands. Static only stays alive in the End, and every piece of gear has its own ability.",
+	"authors": ["LilleboHaugen"],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/static-end",
+		"sources": "https://github.com/LilleboHaugen/static-end",
+		"issues": "https://github.com/LilleboHaugen/static-end/issues"
+	},
+	"license": "CC0-1.0",
 	"icon": "assets/staticend/icon.png",
 	"environment": "*",
 	"entrypoints": {

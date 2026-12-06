@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="src/main/resources/assets/staticend/icon.png" width="128" height="128" alt="Static End icon: a charged static shard">
+</p>
+
 # Static End
 
 The tier after netherite, for Minecraft 26.3 (Fabric). Standalone: needs only Fabric API.
@@ -52,4 +56,11 @@ With JEI installed, two recipe categories show the steps that aren't crafting, a
 ## Development
 - `./gradlew build` builds `build/libs/staticend-<version>.jar`.
 - `python3 tools/gen_data.py` regenerates recipes, tags, loot, worldgen, models and lang.
-- `python3 tools/gen_textures.py ~/.gradle/caches/fabric-loom/26.3/minecraft-client.jar` makes every texture (and the mod icon) by recoloring vanilla netherite, ancient debris and echo shards, the way vanilla tiers share shapes. Repaint these by hand before publishing.
+- `python3 tools/gen_textures.py ~/.gradle/caches/fabric-loom/26.3/minecraft-client.jar` makes every texture (and the mod icon) by recoloring vanilla netherite, ancient debris and echo shards, the way vanilla tiers share shapes.
+- `./gradlew runAudit` / `./gradlew runAuditServer` start the game or a dedicated server, apply every mixin, and quit. A mixin whose target moved fails loudly.
+
+## Releasing
+1. Bump `version` in `gradle.properties` and add its section to `CHANGELOG.md`.
+2. Publish a GitHub release (tag `v<version>`). The `publish` workflow builds the jar, uploads it to
+   [Modrinth](https://modrinth.com/mod/static-end) with this version's changelog section, and syncs the project page
+   from `MODRINTH.md`. It needs the repository secret `MODRINTH_TOKEN`; the Actions tab can also run it by hand.
