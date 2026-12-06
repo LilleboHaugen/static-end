@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The JEI Static Debris page's hint no longer gets cut off.
+
 ## 1.0.0 (Minecraft 26.3)
 
 First release.

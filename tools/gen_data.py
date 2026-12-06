@@ -299,7 +299,7 @@ lang = {
     "ability.staticend.long_wave": "Long Wave",
     "ability.staticend.long_wave.description": "Lunge reaches half as far again",
     "jei.staticend.static_debris": "Static Debris",
-    "jei.staticend.static_debris.hint": "Found on the bottom of End islands",
+    "jei.staticend.static_debris.hint": "Under the End islands",
     "jei.staticend.gateway_charging": "Gateway Charging",
     "jei.staticend.gateway_charging.hint": "Throw it into an End Gateway",
 }
