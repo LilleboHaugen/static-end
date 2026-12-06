@@ -1,0 +1,32 @@
+{
+  "parent": "staticend:turn_it_off_and_on_again",
+  "display": {
+    "icon": {
+      "id": "staticend:static_ingot"
+    },
+    "title": {
+      "translate": "advancements.staticend.clear_signal.title"
+    },
+    "description": {
+      "translate": "advancements.staticend.clear_signal.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "clear_signal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "staticend:static_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "clear_signal"
+    ]
+  ]
+}

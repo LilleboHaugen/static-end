@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:end/root",
+  "display": {
+    "icon": {
+      "id": "staticend:static_shard"
+    },
+    "title": {
+      "translate": "advancements.staticend.bad_reception.title"
+    },
+    "description": {
+      "translate": "advancements.staticend.bad_reception.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "bad_reception": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "staticend:static_shard",
+              "staticend:static_debris"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bad_reception"
+    ]
+  ]
+}

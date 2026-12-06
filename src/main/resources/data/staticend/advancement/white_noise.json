@@ -1,0 +1,44 @@
+{
+  "parent": "staticend:interference",
+  "display": {
+    "icon": {
+      "id": "staticend:static_chestplate"
+    },
+    "title": {
+      "translate": "advancements.staticend.white_noise.title"
+    },
+    "description": {
+      "translate": "advancements.staticend.white_noise.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "white_noise": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "staticend:static_helmet"
+          },
+          {
+            "items": "staticend:static_chestplate"
+          },
+          {
+            "items": "staticend:static_leggings"
+          },
+          {
+            "items": "staticend:static_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "white_noise"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

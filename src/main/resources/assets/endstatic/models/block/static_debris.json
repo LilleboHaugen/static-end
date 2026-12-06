@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "endstatic:block/static_debris_top",
-    "side": "endstatic:block/static_debris_side"
-  }
-}

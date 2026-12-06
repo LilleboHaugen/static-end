@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "staticend:static"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "staticend:static"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "staticend:static"
+      }
+    ]
+  }
+}

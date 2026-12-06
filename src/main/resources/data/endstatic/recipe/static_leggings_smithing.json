@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "endstatic:static_upgrade_smithing_template",
-  "base": "minecraft:netherite_leggings",
-  "addition": "#endstatic:static_tool_materials",
-  "result": {
-    "id": "endstatic:static_leggings"
-  }
-}

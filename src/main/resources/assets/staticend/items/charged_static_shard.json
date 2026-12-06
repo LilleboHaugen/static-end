@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "staticend:item/charged_static_shard"
+  }
+}

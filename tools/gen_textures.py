@@ -15,7 +15,7 @@ import zipfile
 
 from PIL import Image
 
-OUT = "src/main/resources/assets/endstatic/textures"
+OUT = "src/main/resources/assets/staticend/textures"
 VAN = "assets/minecraft/textures"
 
 STATIC = ["#0f0c14", "#1c1724", "#2b2436", "#3d3449", "#52475f", "#6c6179", "#8e849b", "#b6aec0", "#dedae4"]
@@ -74,9 +74,12 @@ def main(jar):
         seed += 1
         save(recolor(load(src), palette, seed, **kw), dst)
 
-    # Materials that follow vanilla tier shapes (shards, blocks and debris are original art: gen_custom_textures.py)
+    # Materials
     make("item/netherite_ingot.png", "item/static_ingot.png")
     make("item/netherite_ingot.png", "item/dead_static_ingot.png", DEAD, speckle=0.1)
+    make("item/echo_shard.png", "item/static_shard.png")
+    make("item/echo_shard.png", "item/charged_static_shard.png", CHARGED, sparkle=0.12)
+    make("item/echo_shard.png", "item/dead_static_shard.png", DEAD, speckle=0.1)
     make("item/netherite_upgrade_smithing_template.png", "item/static_upgrade_smithing_template.png", keep_handles=False)
 
     # Gear icons
@@ -84,9 +87,31 @@ def main(jar):
         make(f"item/netherite_{g}.png", f"item/static_{g}.png")
 
 
+    # Blocks
+    make("block/netherite_block.png", "block/static_block.png")
+    make("block/netherite_block.png", "block/dead_static_block.png", DEAD, speckle=0.1)
+    make("block/ancient_debris_side.png", "block/static_debris_side.png", keep_handles=False)
+    make("block/ancient_debris_top.png", "block/static_debris_top.png", keep_handles=False)
+
     # Worn armor
     for layer in ["humanoid", "humanoid_leggings", "humanoid_baby"]:
         make(f"entity/equipment/{layer}/netherite.png", f"entity/equipment/{layer}/static.png")
+
+    # Placeholder (Static Shovel): the block of static, re-speckled every frame so it flickers,
+    # and see-through (the game draws it translucent because of that).
+    frames = [recolor(load("block/netherite_block.png"), CHARGED, 1000 + f, speckle=0.7, sparkle=0.08) for f in range(8)]
+    strip = Image.new("RGBA", (16, 16 * len(frames)))
+    for f, frame in enumerate(frames):
+        strip.paste(frame, (0, 16 * f))
+    alpha = strip.getchannel("A").point(lambda a: a * 45 // 100)  # see-through, like stained glass
+    strip.putalpha(alpha)
+    save(strip, "block/static_placeholder.png")
+    with open(f"{OUT}/block/static_placeholder.png.mcmeta", "w") as meta:
+        meta.write('{"animation": {"frametime": 2}}\n')
+
+    # Mod icon: the charged shard, scaled up
+    shard = Image.open(f"{OUT}/item/charged_static_shard.png")
+    shard.resize((128, 128), Image.NEAREST).save("src/main/resources/assets/staticend/icon.png")
 
     print("textures written")
 

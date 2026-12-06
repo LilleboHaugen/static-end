@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "endstatic:static_spear"
+    "staticend:static_spear"
   ]
 }

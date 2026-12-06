@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "endstatic:static_shard",
-    "endstatic:charged_static_shard",
-    "endstatic:static_ingot",
-    "endstatic:static_block"
-  ]
-}

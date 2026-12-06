@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "endstatic:static_debris",
-    "endstatic:static_block",
-    "endstatic:dead_static_block"
+    "staticend:static_debris",
+    "staticend:static_block",
+    "staticend:dead_static_block"
   ]
 }

@@ -1,0 +1,26 @@
+{
+	"required": true,
+	"package": "com.staticend.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"ApplyEntityImpulseMixin",
+		"CraftingMenuMixin",
+		"EndGatewayBlockMixin",
+		"EndermanMixin",
+		"EntityMixin",
+		"ItemEntityAccessor",
+		"ItemEntityMixin",
+		"LivingEntityMixin",
+		"PlayerMixin",
+		"ProjectileMixin",
+		"ShulkerBulletMixin",
+		"ShulkerMixin",
+		"SmithingMenuMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "endstatic:static_chestplate"
+    "staticend:static_chestplate"
   ]
 }

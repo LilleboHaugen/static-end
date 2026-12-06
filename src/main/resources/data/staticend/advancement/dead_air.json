@@ -1,0 +1,37 @@
+{
+  "parent": "staticend:bad_reception",
+  "display": {
+    "icon": {
+      "id": "staticend:dead_static_shard"
+    },
+    "title": {
+      "translate": "advancements.staticend.dead_air.title"
+    },
+    "description": {
+      "translate": "advancements.staticend.dead_air.description"
+    },
+    "frame": "task",
+    "hidden": true
+  },
+  "criteria": {
+    "dead_air": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "staticend:dead_static_shard",
+              "staticend:dead_static_ingot",
+              "staticend:dead_static_block"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dead_air"
+    ]
+  ]
+}

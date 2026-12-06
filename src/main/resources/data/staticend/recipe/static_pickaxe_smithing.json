@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "staticend:static_upgrade_smithing_template",
+  "base": "minecraft:netherite_pickaxe",
+  "addition": "#staticend:static_tool_materials",
+  "result": {
+    "id": "staticend:static_pickaxe"
+  }
+}

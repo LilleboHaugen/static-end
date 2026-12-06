@@ -1,0 +1,43 @@
+{
+  "parent": "staticend:clear_signal",
+  "display": {
+    "icon": {
+      "id": "staticend:static_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.staticend.interference.title"
+    },
+    "description": {
+      "translate": "advancements.staticend.interference.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "interference": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "staticend:static_sword",
+              "staticend:static_shovel",
+              "staticend:static_pickaxe",
+              "staticend:static_axe",
+              "staticend:static_hoe",
+              "staticend:static_spear",
+              "staticend:static_helmet",
+              "staticend:static_chestplate",
+              "staticend:static_leggings",
+              "staticend:static_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "interference"
+    ]
+  ]
+}

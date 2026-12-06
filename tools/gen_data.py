@@ -5,7 +5,7 @@ Run from the project root:  python3 tools/gen_data.py
 import json
 import os
 
-NS = "endstatic"
+NS = "staticend"
 RES = "src/main/resources"
 DATA = f"{RES}/data"
 ASSETS = f"{RES}/assets/{NS}"
@@ -55,6 +55,14 @@ write(f"{DATA}/{NS}/recipe/static_ingot_from_static_block.json", {
     "ingredients": [i("static_block")],
     "result": {"id": i("static_ingot"), "count": 9},
 })
+# Copy a template, like vanilla's netherite one (with End stone in place of netherrack).
+write(f"{DATA}/{NS}/recipe/static_upgrade_smithing_template.json", {
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {"#": "minecraft:diamond", "C": "minecraft:end_stone", "S": i("static_upgrade_smithing_template")},
+    "pattern": ["#S#", "#C#", "###"],
+    "result": {"id": i("static_upgrade_smithing_template"), "count": 2},
+})
 for g in GEAR:
     write(f"{DATA}/{NS}/recipe/static_{g}_smithing.json", {
         "type": "minecraft:smithing_transform",
@@ -93,7 +101,7 @@ write(f"{DATA}/{NS}/worldgen/feature/static_debris.json", {"type": i("static_deb
 write(f"{DATA}/{NS}/worldgen/placed_feature/static_debris.json", {
     "feature": i("static_debris"),
     "placement": [
-        {"type": "minecraft:count", "count": {"type": "minecraft:uniform", "min_inclusive": 0, "max_inclusive": 2}},
+        {"type": "minecraft:rarity_filter", "chance": 4},  # one try in every 4 chunks, like vanilla's rare features
         {"type": "minecraft:in_square"},
         {"type": "minecraft:biome"},
     ],
@@ -105,8 +113,29 @@ tag("item", NS, "end_bound", [i("static_shard"), i("charged_static_shard"), i("s
 tag("item", NS, "calms_endermen", gear(ARMOR))
 tag("item", NS, "repairs_static_armor", [i("static_ingot")])
 tag("item", NS, "static_tool_materials", [i("static_ingot")])
-tag("block", NS, "static_debris_replaceable", ["minecraft:end_stone", {"id": "#c:end_stones", "required": False}])
+# Debris replaces any natural island stone; these are the exceptions (structure blocks and the like).
+tag("block", NS, "static_debris_cannot_replace", [
+    "#minecraft:features_cannot_replace",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "minecraft:purpur_block",
+    "minecraft:purpur_pillar",
+    "minecraft:end_stone_bricks",
+    i("static_debris"),
+])
 tag("block", NS, "needs_netherite_tool", [i("static_debris")])
+# Frequency: what the Static Pickaxe mines three times as fast in the End.
+tag("block", NS, "frequency_mineable", [
+    "minecraft:end_stone",
+    "minecraft:end_stone_bricks",
+    "minecraft:end_stone_brick_slab",
+    "minecraft:end_stone_brick_stairs",
+    "minecraft:end_stone_brick_wall",
+    "minecraft:purpur_block",
+    "minecraft:purpur_pillar",
+    "minecraft:purpur_slab",
+    "minecraft:purpur_stairs",
+])
 
 for t in ["wooden", "stone", "copper", "gold", "iron", "diamond"]:
     tag("block", "minecraft", f"incorrect_for_{t}_tool", [f"#{NS}:needs_netherite_tool"])
@@ -134,6 +163,10 @@ write(f"{ASSETS}/models/block/static_debris.json", {
     "parent": "minecraft:block/cube_column",
     "textures": {"end": f"{NS}:block/static_debris_top", "side": f"{NS}:block/static_debris_side"},
 })
+
+# The Static Shovel's temporary block: no item, an animated texture of static.
+write(f"{ASSETS}/blockstates/static_placeholder.json", {"variants": {"": {"model": f"{NS}:block/static_placeholder"}}})
+write(f"{ASSETS}/models/block/static_placeholder.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/static_placeholder"}})
 
 def simple_item(name, parent="minecraft:item/generated"):
     write(f"{ASSETS}/models/item/{name}.json", {"parent": parent, "textures": {"layer0": f"{NS}:item/{name}"}})
@@ -181,28 +214,99 @@ write(f"{ASSETS}/equipment/static.json", {
     },
 })
 
+# ---------- Advancements (in vanilla's End tab) ----------
+def advancement(name, parent, icon, items, frame="task", hidden=False, xp=0):
+    """One inventory_changed advancement. `items` is a list of item predicates, all needed;
+    each predicate is one item id or a list of ids (any of them)."""
+    display = {
+        "icon": {"id": icon},
+        "title": {"translate": f"advancements.{NS}.{name}.title"},
+        "description": {"translate": f"advancements.{NS}.{name}.description"},
+        "frame": frame,
+    }
+    if hidden:
+        display["hidden"] = True
+    adv = {
+        "parent": parent,
+        "display": display,
+        "criteria": {name: {"trigger": "minecraft:inventory_changed",
+                            "conditions": {"items": [{"items": it} for it in items]}}},
+        "requirements": [[name]],
+    }
+    if xp:
+        adv["rewards"] = {"experience": xp}
+    write(f"{DATA}/{NS}/advancement/{name}.json", adv)
+
+
+advancement("bad_reception", "minecraft:end/root", i("static_shard"), [[i("static_shard"), i("static_debris")]])
+advancement("dead_air", i("bad_reception"), i("dead_static_shard"),
+            [[i("dead_static_shard"), i("dead_static_ingot"), i("dead_static_block")]], hidden=True)
+advancement("turn_it_off_and_on_again", i("bad_reception"), i("charged_static_shard"), [i("charged_static_shard")])
+advancement("clear_signal", i("turn_it_off_and_on_again"), i("static_ingot"), [i("static_ingot")])
+advancement("interference", i("clear_signal"), i("static_pickaxe"), [[i(f"static_{g}") for g in GEAR]])
+advancement("white_noise", i("interference"), i("static_chestplate"), [i(f"static_{a}") for a in ARMOR],
+            frame="challenge", xp=100)
+ADVANCEMENT_LANG = {
+    "bad_reception": ("Bad Reception", "Mine Static Debris from the bottom of an End island"),
+    "dead_air": ("Dead Air", "Take Static out of the End and watch it die"),
+    "turn_it_off_and_on_again": ("Turn It Off and On Again", "Throw a Static Shard through an End Gateway"),
+    "clear_signal": ("Clear Signal", "Craft a Static Ingot"),
+    "interference": ("Interference", "Upgrade a piece of netherite gear to Static"),
+    "white_noise": ("White Noise", "Get a full suit of Static armor"),
+}
+
 # ---------- Language ----------
 lang = {
-    "itemGroup.endstatic": "End Static",
-    "block.endstatic.static_debris": "Static Debris",
-    "block.endstatic.static_block": "Block of Static",
-    "block.endstatic.dead_static_block": "Dead Block of Static",
-    "item.endstatic.static_shard": "Static Shard",
-    "item.endstatic.charged_static_shard": "Charged Static Shard",
-    "item.endstatic.static_ingot": "Static Ingot",
-    "item.endstatic.dead_static_shard": "Dead Static Shard",
-    "item.endstatic.dead_static_ingot": "Dead Static Ingot",
-    "item.endstatic.static_upgrade_smithing_template": "Smithing Template",
-    "item.endstatic.smithing_template.static_upgrade.applies_to": "Netherite Equipment",
-    "item.endstatic.smithing_template.static_upgrade.ingredients": "Static Ingot",
-    "item.endstatic.smithing_template.static_upgrade.base_slot_description": "Add netherite armor, weapon, or tool",
-    "item.endstatic.smithing_template.static_upgrade.additions_slot_description": "Add Static Ingot",
-    "item.endstatic.static_upgrade_smithing_template.new": "Static Upgrade",
-    "upgrade.endstatic.static_upgrade": "Static Upgrade",
-    "tooltip.endstatic.alive": "Only stays alive in the End",
-    "tooltip.endstatic.dead": "Comes back to life in the End",
+    "itemGroup.staticend": "Static End",
+    "block.staticend.static_debris": "Static Debris",
+    "block.staticend.static_block": "Block of Static",
+    "block.staticend.dead_static_block": "Dead Block of Static",
+    "item.staticend.static_shard": "Static Shard",
+    "item.staticend.charged_static_shard": "Charged Static Shard",
+    "item.staticend.static_ingot": "Static Ingot",
+    "item.staticend.dead_static_shard": "Dead Static Shard",
+    "item.staticend.dead_static_ingot": "Dead Static Ingot",
+    "item.staticend.static_upgrade_smithing_template": "Smithing Template",
+    "item.staticend.smithing_template.static_upgrade.applies_to": "Netherite Equipment",
+    "item.staticend.smithing_template.static_upgrade.ingredients": "Static Ingot",
+    "item.staticend.smithing_template.static_upgrade.base_slot_description": "Add netherite armor, weapon, or tool",
+    "item.staticend.smithing_template.static_upgrade.additions_slot_description": "Add Static Ingot",
+    "item.staticend.static_upgrade_smithing_template.new": "Static Upgrade",
+    "upgrade.staticend.static_upgrade": "Static Upgrade",
+    "tooltip.staticend.alive": "Only stays alive in the End",
+    "tooltip.staticend.dead": "Comes back to life in the End",
+    "block.staticend.static_placeholder": "Placeholder",
+    "ability.staticend.antenna": "Antenna",
+    "ability.staticend.antenna.description": "Crackles when Static Debris is near",
+    "ability.staticend.glitch_dodge": "Glitch Dodge",
+    "ability.staticend.glitch_dodge.description": "1 in 5 projectiles pass through you",
+    "ability.staticend.lag": "Lag",
+    "ability.staticend.lag.description": "Getting hit gives a burst of Speed",
+    "ability.staticend.steady_signal": "Steady Signal",
+    "ability.staticend.steady_signal.description": "Sneak to sink while levitating; land safely after",
+    "ability.staticend.ghost_signal": "Full set: Ghost Signal",
+    "ability.staticend.ghost_signal.description": "Float out of the void, at a cost in durability",
+    "ability.staticend.jammed": "Jammed",
+    "ability.staticend.jammed.description": "Endermen and shulkers you hit can't teleport",
+    "ability.staticend.placeholder": "Placeholder",
+    "ability.staticend.placeholder.description": "Use on the air for a block that lasts 10 seconds",
+    "ability.staticend.frequency": "Frequency",
+    "ability.staticend.frequency.description": "Mines End stone and purpur much faster",
+    "ability.staticend.chorus_cutter": "Chorus Cutter",
+    "ability.staticend.chorus_cutter.description": "Fells a whole chorus plant at once",
+    "ability.staticend.fast_forward": "Fast Forward",
+    "ability.staticend.fast_forward.description": "Use on a chorus flower to make it grow",
+    "ability.staticend.long_wave": "Long Wave",
+    "ability.staticend.long_wave.description": "Lunge reaches half as far again",
+    "jei.staticend.static_debris": "Static Debris",
+    "jei.staticend.static_debris.hint": "Found on the bottom of End islands",
+    "jei.staticend.gateway_charging": "Gateway Charging",
+    "jei.staticend.gateway_charging.hint": "Throw it into an End Gateway",
 }
 for g in GEAR:
-    lang[f"item.endstatic.static_{g}"] = f"Static {g.capitalize()}"
+    lang[f"item.staticend.static_{g}"] = f"Static {g.capitalize()}"
+for name, (title, description) in ADVANCEMENT_LANG.items():
+    lang[f"advancements.{NS}.{name}.title"] = title
+    lang[f"advancements.{NS}.{name}.description"] = description
 write(f"{ASSETS}/lang/en_us.json", lang)
 print("data written")

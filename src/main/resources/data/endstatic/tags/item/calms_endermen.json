@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "endstatic:static_helmet",
-    "endstatic:static_chestplate",
-    "endstatic:static_leggings",
-    "endstatic:static_boots"
-  ]
-}

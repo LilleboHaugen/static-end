@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "staticend:block/static_block"
+    }
+  }
+}

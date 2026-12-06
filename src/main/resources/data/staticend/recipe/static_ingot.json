@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "staticend:charged_static_shard",
+    "staticend:charged_static_shard",
+    "staticend:charged_static_shard",
+    "staticend:charged_static_shard",
+    "minecraft:dragon_breath"
+  ],
+  "result": {
+    "id": "staticend:static_ingot"
+  }
+}

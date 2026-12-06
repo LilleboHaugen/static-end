@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "static_ingot",
+  "ingredients": [
+    "staticend:static_block"
+  ],
+  "result": {
+    "id": "staticend:static_ingot",
+    "count": 9
+  }
+}

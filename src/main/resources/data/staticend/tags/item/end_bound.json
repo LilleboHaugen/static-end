@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "staticend:static_shard",
+    "staticend:charged_static_shard",
+    "staticend:static_ingot",
+    "staticend:static_block"
+  ]
+}

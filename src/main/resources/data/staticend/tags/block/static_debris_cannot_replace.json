@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:features_cannot_replace",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "minecraft:purpur_block",
+    "minecraft:purpur_pillar",
+    "minecraft:end_stone_bricks",
+    "staticend:static_debris"
+  ]
+}

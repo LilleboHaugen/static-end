@@ -1,0 +1,32 @@
+{
+  "parent": "staticend:bad_reception",
+  "display": {
+    "icon": {
+      "id": "staticend:charged_static_shard"
+    },
+    "title": {
+      "translate": "advancements.staticend.turn_it_off_and_on_again.title"
+    },
+    "description": {
+      "translate": "advancements.staticend.turn_it_off_and_on_again.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "turn_it_off_and_on_again": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "staticend:charged_static_shard"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "turn_it_off_and_on_again"
+    ]
+  ]
+}
